@@ -1,0 +1,96 @@
+## Protocol Generation
+
+Protocols are generated using YAML. The messaging structure is made up 4 entity types:
+
+* Field
+* Packet
+* Val
+* Struct
+
+## Fields
+ A field is a data object within a packet. These can be expressed either as nested yaml, or an inline dictionary
+
+**Example fields:**
+
+```yaml
+fields:
+  - sensorA: { type: int16 ,desc: Value of Sensor A}
+  - sensorB:
+      type: int
+      format: hex
+      desc: Value of Sensor B
+
+  - sensorsC_Z:
+      type: int*24
+      desc: Values for remaining 24 sensors
+```
+> **type**: The data type for the field. \*n indicates it is an array with a max size of n <br/>
+> **format**: (optional)  This sets the display format used for the toString and toJsonString methods [ hex , dec , assci ]  <br/>
+> **desc**: (optional)  The description of the field. This is used to create the documentation  <br/>
+
+<br/>
+
+**Fields can be nested into 'Field Groups' for convenience**
+```yaml
+fields:
+  - header:
+      - src: {type: uint16, desc: Address of node sending message }
+      - dst: {type: uint16, desc: Address of node to receive message }
+```
+> **Note** these will be added to the packet as regular fields. The grouping is just for convenience
+
+## Packets
+A Packet describes an entire message and is made up of fields
+
+example Packet:
+
+```yaml
+packets:
+  - Data:
+      desc: contains data from a sensor
+      fields:
+        - sensorA
+        - sensorB
+        - sensorName
+```
+
+> **name**: The name of the packet <br/>
+> **desc**: (optional)  description of the packet for documentation <br/>
+> **response**: (optional) name of the packet type expected in response to this message (if any)
+
+within the packet we reference Fields which have already been declared in the Fields section. these references contain 3 attributes:
+
+> **name**: The name of the field<br/>
+> **req**: (optional)  makes the field a requirement for this packet type <br/>
+> **desc**: (optional) description of this field for this packet type, will override fields description in the documentation for this packet type only
+
+## Val
+Val entities are used for defining options in **enum** and **flags** fields.
+
+```yaml
+fields:
+  - cmd:
+      type: enum
+      format: hex
+      desc: command byte for controlling node
+      vals:
+        - led_ON: { desc: turns on led}
+        - led_OFF: { desc: turns off led}
+        - reset: { desc: resets device }
+```
+
+In this example an enum is used to set up some predefined options for the **cmd** field. enums are created with sequential values starting at 0. a **flags** field is defined in the same way, but instead of sequential numbers, it shifts bits to the left, to create a group of individually set-able flags.
+
+## Struct
+Structs are essentially the same thing as packets in that they are a collection of fields. The only real difference is the name, and that the code generation tool will create classes for structs.
+
+```yaml
+structs:
+
+  - Node:
+      desc: struct for modeling node
+      field:
+        - sensorA
+        - sensorB
+        - sensorName
+```
