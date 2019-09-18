@@ -7,7 +7,10 @@ The easiest way to get familiar is to generate a utility. This will create an en
 ```bash
 poly-make -i sample_protocol.yml -u sample_util
 
-## To buil/run:
+```
+<br>
+To build/run the generated utility:
+```bash
 cd sample_util/build
 cmake ..
 make
