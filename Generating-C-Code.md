@@ -5,11 +5,13 @@ poly-make is the tool that will turn the yaml description into c code for projec
 The easiest way to get familiar is to generate a utility. This will create an entire cmake project, and is a good starting point:
 
 If you dont already have a protocol description file, you can generate a sample one:
+
 ```bash
 poly-make -e
 ```
 <br>
 Then use the descriptor file to generate a makefile utility
+
 ```bash
 poly-make -i sample_protocol.yml -u sample_util
 ```
