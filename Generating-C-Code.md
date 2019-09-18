@@ -23,7 +23,7 @@ make
 ./sample_util
 ```
 <br>
-If you would rather just create the service code and/or application layer in an existing project you can use:
+If you would rather just create the service code and/or application layer in an existing project you can create just the pieces that you need. You will need to manually add in the backend code from [ libPolyPacket ] (https://github.com/uprev-mrt/libPolyPacket)
 
 ```bash
 poly-make -i sample_protocol.yml -o . -a
