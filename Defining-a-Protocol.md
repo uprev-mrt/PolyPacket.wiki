@@ -80,9 +80,9 @@ fields:
 In this example an enum is used to set up some predefined options for the **cmd** field. enums are created with sequential values starting at 0. a **flags** field is defined in the same way, but instead of sequential numbers, it shifts bits to the left, to create a group of individually set-able flags.
 
 ## Struct
-Structs are essentially the same thing as packets in that they are a collection of fields. The only real difference is the name, and that the code generation tool will create classes for structs.
+Structs are meant to store a model of an object locally. at the low level structs are essentially the same thing as packets in that they are a collection of fields. The only real difference is the name, and how they are documented.
 
->The purpose of structs is they make it easy to create and manage remote object. poly_packet_copy(dst,src) copies all mutual fields from src to dst, so storing a model locally and using a single line in the handlers for the get/set packets, gives us a remotely configurable node
+>The purpose of structs is they make it easy to manage remote object(s). poly_packet_copy(dst,src) copies all mutual fields from src to dst, so using a single line in the handlers for the get/set packets gives us a remotely configurable node
 
 ```yaml
 structs:
@@ -93,4 +93,29 @@ structs:
         - sensorA
         - sensorB
         - sensorName
+```
+<br>
+
+### Example of Struct usage:
+
+```c
+
+sp_struct_t thisNode; //must be initialized with sp_struct_build(&thisNode, SP_STRUCT_NODE);
+
+HandlerStatus_e sp_Data_handler(sp_packet_t* sp_data)
+{
+
+  sp_packet_copy(&thisNode, sf_data); //update thisNode from incoming data packet
+
+  return PACKET_HANDLED;
+}
+
+HandlerStatus_e sp_GetData_handler(sp_packet_t* sp_getData, sp_packet_t* sp_data)
+{
+
+  sp_packet_copy( sp_data, &thisNode);  //update data packet with fields from thisNode
+
+  return PACKET_HANDLED;
+}
+
 ```
