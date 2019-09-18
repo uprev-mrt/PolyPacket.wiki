@@ -82,6 +82,8 @@ In this example an enum is used to set up some predefined options for the **cmd*
 ## Struct
 Structs are essentially the same thing as packets in that they are a collection of fields. The only real difference is the name, and that the code generation tool will create classes for structs.
 
+>The purpose of structs is they make it easy to create and manage remote object. poly_packet_copy(dst,src) copies all mutual fields from src to dst, so storing a model locally and using a single line in the handlers for the get/set packets, gives us a remotely configurable node
+
 ```yaml
 structs:
 
