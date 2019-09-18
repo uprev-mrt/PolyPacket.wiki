@@ -3,6 +3,7 @@
 [Getting Started ](https://github.com/up-rev/PolyPacket/wiki/Home)<br>
 [Defining a Protocol](https://github.com/up-rev/PolyPacket/wiki/Defining-a-Protocol)<br>
 
-# Using C Code 
+# C/C++ Code 
 [Generating C/C++ Code](https://github.com/up-rev/PolyPacket/wiki/Generating-C-Code)<br>
+[Using the Generated Code](https://github.com/up-rev/PolyPacket/wiki/Using-the-C-Code)<br>
 
