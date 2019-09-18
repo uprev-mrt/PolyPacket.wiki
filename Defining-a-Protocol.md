@@ -1,5 +1,3 @@
-## Protocol Generation
-
 Protocols are generated using YAML. The messaging structure is made up 4 entity types:
 
 * Field
