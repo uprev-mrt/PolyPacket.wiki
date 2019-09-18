@@ -47,5 +47,5 @@ example:
 Data sensorA: 45, sensorB: 78, sensorName: mySensor
 ```
 
-
+[Visit Wiki for more information](https://raw.githubusercontent.com/wiki)
 
