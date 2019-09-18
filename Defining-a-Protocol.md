@@ -47,6 +47,7 @@ packets:
   - Data:
       desc: contains data from a sensor
       fields:
+        - header
         - sensorA
         - sensorB
         - sensorName
