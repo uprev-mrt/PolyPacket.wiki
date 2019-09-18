@@ -4,6 +4,7 @@ Poly Packet is a set of tools aimed at generating protocols from embedded projec
 
 A python script is used to parse the YAML file and generate C/C++ code as well as documentation. The code generation tool can create the back end service, application layer, and even an entire linux utility app
 
+## Installation
 The tools can be installed using pip:
 
 ```bash
