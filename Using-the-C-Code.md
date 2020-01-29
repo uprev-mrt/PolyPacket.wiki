@@ -5,13 +5,16 @@ This page explains how to use the service you created in [Generating C/C++ Code]
 ## Initializing service
 
 To initialize a service call the service_init function.
+
 > note: all service functions are prepended with the service prefix to allow multiple services to co-exist
 
 ```c
-sp_service_init(1); //initialize the service with 1 interface
+sp_service_init(1, 8); //initialize the service with 1 interface, and a spool size of 8
 ```
 
 This example initalizes the service with 1 interface. An **interface** is an abstract port into and out of the service. If your device needs to use the protocol on multiple hardware ports (Uart, TCP/IP, SPI, etc..) each one of these would have its own interface. 
+
+The **Spool size** just determines how much memory the message spool (per interface) uses. With a size of 8, we can have 8 messages on the outgoing spool for each interface at a time. This really only comes into play when we are using auto-retries since packets stay on the spool until they are acknowledged or exceed the max-retry count. 
 
 ---
 

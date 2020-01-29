@@ -40,12 +40,18 @@ terminal 2:
 poly-packet -i sample_protocol.yml -c connect udp:8010:8020
 ```
 <br>
-The terminal interface uses autocompletion, so hit tab to show available packet/ field types. to send a packet just type the packet name followed by comma seperated field names and values.
+The terminal interface uses autocompletion, so hit tab to show available packet/ field types. To send a packet just type the packet name followed by comma seperated field names and values.
+
 
 example:
 ```bash 
 Data sensorA: 45, sensorB: 78, sensorName: mySensor
 ```
+
+![cli example](https://raw.githubusercontent.com/wiki/up-rev/PolyPacket/cli.png)
+
+The instance of the service running on port 8020 will respond to the packet with an 'ack'
+
 
 [Visit Wiki for more information](https://github.com/up-rev/PolyPacket/wiki)
 
