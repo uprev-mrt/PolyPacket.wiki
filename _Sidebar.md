@@ -9,3 +9,5 @@
 [Using the Generated Code](https://github.com/up-rev/PolyPacket/wiki/Using-the-C-Code)<br>
 [Using JSON packets](https://github.com/up-rev/PolyPacket/wiki/using-json)<br>
 
+# libPolyPacket
+[libPolyPacket repo](https://github.com/uprev-mrt/libPolyPacket)
