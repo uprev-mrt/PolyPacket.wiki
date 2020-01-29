@@ -7,4 +7,5 @@
 # C/C++ Code 
 [Generating C/C++ Code](https://github.com/up-rev/PolyPacket/wiki/Generating-C-Code)<br>
 [Using the Generated Code](https://github.com/up-rev/PolyPacket/wiki/Using-the-C-Code)<br>
+[Using JSON packets](https://github.com/up-rev/PolyPacket/wiki/using-json)<br>
 
