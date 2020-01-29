@@ -106,7 +106,7 @@ sp_struct_t thisNode; //must be initialized with sp_struct_build(&thisNode, SP_S
 HandlerStatus_e sp_Data_handler(sp_packet_t* sp_data)
 {
 
-  sp_packet_copy(&thisNode, sf_data); //update thisNode from incoming data packet
+  sp_packet_copy(&thisNode, sp_data); //update thisNode from incoming data packet
 
   return PACKET_HANDLED;
 }
