@@ -120,6 +120,9 @@ HandlerStatus_e sp_GetData_handler(sp_packet_t* sp_getData, sp_packet_t* sp_data
   return PACKET_HANDLED;
 }
 
+
+```
+
 ## Sim
 Sims are an experimental feature to simulate device behavior. They do not affect the way code is generated, they are only used when running the CLI tool. Sims allow you to create blocks of python script to execute when handling a packet. This provides flexibility for the user to:
 * Display custom/calculated information based on packet data
@@ -163,8 +166,4 @@ sims:
             resp.setField('humidity', hum)
             service.dataStore['temp'] = temp 
             service.dataStore['humidity'] = hum 
-```
-
-
-
 ```
