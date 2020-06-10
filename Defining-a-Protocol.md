@@ -4,6 +4,7 @@ Protocols are generated using YAML. The messaging structure is made up 4 entity 
 * Packet
 * Val
 * Struct
+* Sim
 
 ## Fields
  A field is a data object within a packet. These can be expressed either as nested yaml, or an inline dictionary
@@ -118,5 +119,52 @@ HandlerStatus_e sp_GetData_handler(sp_packet_t* sp_getData, sp_packet_t* sp_data
 
   return PACKET_HANDLED;
 }
+
+## Sim
+Sims are an experimental feature to simulate device behavior. They do not affect the way code is generated, they are only used when running the CLI tool. Sims allow you to create blocks of python script to execute when handling a packet. This provides flexibility for the user to:
+* Display custom/calculated information based on packet data
+* route packets to other interfaces 
+* simulate values or responses for testing
+* create full a test utility which verifies data in the packets
+
+Until this is fully fleshed out and documented, I will just leave an example of a sim section for the tutorial project:
+
+```yaml
+###########################################################################################################
+#                                   Sims                                                                  #
+###########################################################################################################
+sims:
+  - default:
+      # init signature is init(service): 
+      # service has a blank dict called dataStore that can be used to store variables
+      init: | 
+        service.dataStore['deviceName'] = "testName"
+        service.dataStore['temp'] = 2345
+        service.dataStore['humidity'] = 5343
+      
+      #handlers fill out a function with the signature <name>_handler(service, req, resp): 
+      # you can print out to the console with service.print(text)
+      handlers:
+
+        - whoAreYou: |
+            resp.setField("deviceName", service.dataStore['deviceName']) 
+            return resp
+        
+        - setName: |
+            newName = req.getField('deviceName')
+            service.dataStore['deviceName'] = newName
+        
+        - getData: |
+            humJitter = random.randint(-100, 100)
+            tempJitter = random.randint(-100,100)
+            temp = service.dataStore['temp'] + tempJitter
+            hum = service.dataStore['humidity'] + humJitter
+            resp.setField('temp', temp)
+            resp.setField('humidity', hum)
+            service.dataStore['temp'] = temp 
+            service.dataStore['humidity'] = hum 
+```
+
+
 
 ```
