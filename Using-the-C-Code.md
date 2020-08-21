@@ -72,12 +72,13 @@ sp_sendGetData(0); //send a 'GetData' packet over interface 0
 ```
 
 for packet types with data fields, the datafields get turned into the arguments for the function
+<br>|**Note: Only 'required' fields can be used as arguments**
 
 ```c
 sp_sendData(0, 97, 98, "My Sensor name"); //send a 'Data' packet over interface 0
 ```
 
-Occasionally you may need to send a packet , but do not want to use the quick-send functions. an example of this would be sending a packet that does not populate all of its fields. This can be done by using the <prefix>_packet_build function:
+Occasionally you may need to send a packet , but do not want to use the quick-send functions. an example of this would be sending a packet that includes optional fields. This can be done by using the <prefix>_packet_build function:
 
 
 ```c
